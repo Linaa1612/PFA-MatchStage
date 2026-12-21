@@ -1,0 +1,29 @@
+FROM php:8.3-cli-alpine
+
+# Installation dyal les dépendances système
+RUN apk add --no-cache \
+    git \
+    unzip \
+    icu-dev \
+    oniguruma-dev \
+    linux-headers \
+    $PHPIZE_DEPS
+
+# Installation dyal les extensions PHP darouriyin l Symfony + MySQL
+RUN docker-php-ext-install \
+    pdo \
+    pdo_mysql \
+    intl \
+    opcache
+
+# Installation dyal Composer
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
+
+# Dossier dyal l'khdma
+WORKDIR /var/www/html
+
+# Expose port dyal Symfony server
+EXPOSE 8000
+
+# Lance l'serveur intégré PHP (khdam mzyan f dev)
+CMD ["php", "-S", "0.0.0.0:8000", "-t", "public"]
