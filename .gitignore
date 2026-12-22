@@ -1,0 +1,28 @@
+
+/Authentification_Symfony/vendor/
+/Authentification_Symfony/var/
+/Authentification_Symfony/.env.local
+/Authentification_Symfony/config/jwt/*.pem
+
+.env
+.DS_Store
+.idea/
+.vscode/
+# Secrets & Env
+.env
+.env.local
+Authentification_Symfony/.env
+Authentification_Symfony/.env.local
+
+# Dependencies
+/Authentification_Symfony/vendor/
+/Frontend/node_modules/
+
+# Symfony Cache & Logs
+/Authentification_Symfony/var/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
