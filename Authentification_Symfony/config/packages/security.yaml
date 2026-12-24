@@ -13,13 +13,8 @@ security:
             pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
             security: false
 
-        login:
-            pattern: ^/api/login
-            stateless: true
-            json_login:
-                check_path: /api/login_check
-                success_handler: lexik_jwt_authentication.handler.authentication_success
-                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+        # Pas de json_login : aucun JWT après le seul mot de passe.
+        # hta nverifiw b 2FA 3ad ngeneriw token, snn y9der ay wahd y3ref password dial user
 
         api:
             pattern: ^/api
