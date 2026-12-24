@@ -1,18 +1,28 @@
 
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 
-export default defineConfig({
-  devtools: {
-    apply: 'serve',
-  },
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, '.', 'VITE_')
 
-  plugins: [react()],
-
-  server: {
-    host: '0.0.0.0',
-    watch: {
-      usePolling: true,
+  return {
+    devtools: {
+      apply: 'serve',
     },
-  },
+
+    plugins: [react()],
+
+    server: {
+      host: '0.0.0.0',
+      proxy: {
+        '/api/auth': {
+          target: env.VITE_API_TARGET || 'http://localhost:8000',
+          changeOrigin: true,
+        },
+      },
+      watch: {
+        usePolling: true,
+      },
+    },
+  }
 })
