@@ -1,0 +1,98 @@
+.login-card {
+  max-width: 460px;
+}
+
+.login-password-field {
+  align-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  display: flex;
+  min-height: 44px;
+}
+
+.login-password-field:focus-within {
+  border-color: #2877bd;
+  outline: 3px solid rgba(40, 119, 189, 0.14);
+}
+
+.login-password-field input {
+  background: transparent;
+  border: 0;
+  flex: 1;
+  min-width: 0;
+  outline: 0;
+  padding: 9px 12px;
+}
+
+.login-password-toggle {
+  background: transparent;
+  border: 0;
+  color: #1766aa;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.8rem;
+  margin-right: 9px;
+  padding: 6px;
+}
+
+.login-forgot {
+  font-size: 0.85rem;
+  margin-top: -5px;
+  text-align: right;
+}
+
+.login-forgot a,
+.form-footer a {
+  color: #1766aa;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.login-forgot a:hover,
+.form-footer a:hover {
+  text-decoration: underline;
+}
+
+.login-divider {
+  align-items: center;
+  color: #77869a;
+  display: flex;
+  font-size: 0.8rem;
+  gap: 12px;
+  margin: 22px 0 14px;
+}
+
+.login-divider span:first-child,
+.login-divider span:last-child {
+  background: #e5eaf1;
+  height: 1px;
+  width: 100%;
+}
+
+.login-social {
+  display: grid;
+  gap: 9px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.login-social-button {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  color: #30455e;
+  font: inherit;
+  font-size: 0.85rem;
+  min-height: 40px;
+}
+
+.login-social-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.login-oauth-note {
+  color: #77869a;
+  font-size: 0.75rem;
+  margin: 9px 0 0;
+  text-align: center;
+}
