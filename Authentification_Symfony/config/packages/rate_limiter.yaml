@@ -1,0 +1,15 @@
+framework:
+    rate_limiter:
+        # Par couple email + IP.
+        # 5 dyal l mouhawalat f 5min.
+        login_account:
+            policy: sliding_window
+            limit: 5
+            interval: '5 minutes'
+
+        # Par IP, tous emails confondus.
+        # Bach IP wa7da ma tjerrebch bzaf dyal les emails.
+        login_ip:
+            policy: sliding_window
+            limit: 20
+            interval: '5 minutes'
