@@ -42,12 +42,6 @@ class LoginService
             throw new CustomUserMessageAccountStatusException('Veuillez vérifier votre adresse email.');
         }
 
-        // Mettre à jour un ancien hash si nécessaire.
-        // Ila l hash 9dim, kanjeddedouh.
-        if ($this->hasher->needsRehash($user)) {
-            $this->users->upgradePassword($user, $this->hasher->hashPassword($user, $request->password));
-        }
-
         return $user;
     }
 }
