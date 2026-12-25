@@ -12,3 +12,7 @@ controllers:
 
 api_login_check:
     path: /api/login_check
+
+oauth_controllers:
+    resource: ../src/Auth/OAuth/
+    type: attribute
